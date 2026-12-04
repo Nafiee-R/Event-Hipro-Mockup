@@ -69,8 +69,8 @@ export async function POST(req: NextRequest) {
           id, slug, title, category, description, venue_id, starts_at, ends_at,
           publication_status, featured_slot, cover_url, cover_alt, price_idr,
           admission_mode, registration_url, attendance_note, is_demo, version,
-          created_at, updated_at
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, 1, ?, ?)
+          created_at, updated_at, product_id, capacity
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, 1, ?, ?, ?, ?)
       `,
       args: [
         eventId,
@@ -91,6 +91,8 @@ export async function POST(req: NextRequest) {
         eventData.attendance_note || null,
         now,
         now,
+        eventData.product_id || null,
+        Number(eventData.capacity ?? 30),
       ],
     });
 

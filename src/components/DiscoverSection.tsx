@@ -88,7 +88,7 @@ export default function DiscoverSection() {
           </h2>
 
           <p className="text-warmGray text-sm sm:text-base mt-3 leading-relaxed font-light">
-            Saksikan sekilas keanggunan arsitektur kolonial, denyut kesenian tradisional, dan keramahan hangat di Grand Hotel De Djokja.
+            Saksikan sekilas keanggunan arsitektur 1911, denyut kesenian kontemporer Yogyakarta, dan keramahan hangat di Grand Hotel de Djokja.
           </p>
         </div>
 

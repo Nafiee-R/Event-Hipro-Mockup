@@ -37,31 +37,38 @@ export default function Hero({ upcomingEvents }: HeroProps) {
       <div className="relative z-10 max-w-[1320px] w-full mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-12 gap-5 sm:gap-6 md:gap-10 lg:gap-12 items-center">
         {/* Left Column: Title and Narrative */}
         <div className="md:col-span-7 flex flex-col justify-center">
-          {/* Label disembunyikan di HP, tampil di desktop */}
-          <div className="hidden md:inline-flex items-center space-x-2 text-brass text-xs sm:text-sm font-semibold tracking-[0.2em] uppercase mb-3">
-            <span className="w-8 h-[1px] bg-brass" />
-            <span>Kalender Program Tahunan</span>
+          {/* Tagline */}
+          <div className="inline-flex items-center space-x-2 text-brass text-[11px] sm:text-xs font-semibold tracking-[0.22em] uppercase mb-2.5">
+            <span className="w-6 sm:w-8 h-[1px] bg-brass" />
+            <span>Djogja Living Culture · Est. 1911</span>
           </div>
 
-          {/* Judul: clamp(32px, 8.5vw, 40px) pada HP, margin 0, line-height 1.08 */}
-          <h1 className="font-serif text-[clamp(32px,8.5vw,40px)] md:text-6xl lg:text-[76px] font-semibold text-ivory leading-[1.08] tracking-tight m-0 drop-shadow-md">
-            Agenda 2027
+          {/* Headline */}
+          <h1 className="font-serif text-[clamp(26px,6.8vw,38px)] md:text-5xl lg:text-[58px] font-semibold text-ivory leading-[1.08] tracking-tight m-0 drop-shadow-md">
+            BEYOND HOTEL. BEYOND STAY.{' '}
+            <span className="text-brass">EXPERIENCE DJOGJA.</span>
           </h1>
 
           {/* Deskripsi: ukuran 15px, line-height 1.5, jarak 10px setelah judul */}
           <p className="text-ivory/90 text-[15px] md:text-lg lg:text-xl font-normal leading-[1.5] max-w-xl mt-[10px] drop-shadow">
-            Jelajahi musik, budaya, dan kuliner di Grand Hotel De Djokja, Yogyakarta.
+            Destinasi gaya hidup &amp; budaya kontemporer di Yogyakarta — memadukan kebugaran sadar, seni, musik, dan warisan hidup.
           </p>
 
-          {/* Tombol: teks 14px, tinggi sentuh min 44px, lebar sesuai isi, jarak 16px setelah deskripsi */}
-          <div className="mt-4">
-            <a
-              href="#events"
+          {/* CTA in-page menuju Katalog Pengalaman & Kalender */}
+          <div className="mt-4 flex flex-wrap items-center gap-3">
+            <Link
+              href="/pengalaman"
               className="w-fit inline-flex items-center justify-center px-6 py-2.5 rounded-full bg-brass hover:bg-brass-light text-ink font-bold text-[14px] tracking-wide shadow-sm hover:scale-[1.02] active:scale-[0.98] transition-all min-h-[44px] focus:outline-none focus-visible:ring-2 focus-visible:ring-brass"
             >
-              <span>Jelajahi agenda</span>
+              <span>Jelajahi pengalaman</span>
               <ArrowRight className="ml-2 w-4 h-4" />
-            </a>
+            </Link>
+            <Link
+              href="/agenda"
+              className="w-fit inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-[#1C1815]/80 hover:bg-[#26201B] text-ivory border border-brass/35 font-semibold text-[14px] transition-all min-h-[44px] focus:outline-none focus-visible:ring-2 focus-visible:ring-brass"
+            >
+              <span>Kalender 2027</span>
+            </Link>
           </div>
         </div>
 

@@ -83,7 +83,7 @@ export default function UpcomingEventsGrid({ events }: UpcomingEventsGridProps) 
               Upcoming Events
             </h2>
             <p className="text-warmGray text-xs sm:text-sm font-light">
-              Jadwal pagelaran musik, lokakarya budaya, dan jamuan rasa di Grand Hotel De Djokja.
+              Jadwal pagelaran musik, lokakarya budaya, dan jamuan rasa di jaringan Hotel Indonesia Properti.
             </p>
           </div>
 

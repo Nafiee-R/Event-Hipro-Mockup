@@ -25,7 +25,14 @@ export async function POST(req: NextRequest) {
 
     const response = NextResponse.json({
       success: true,
-      admin: { id: admin.id, email: admin.email, name: admin.name },
+      admin: {
+        id: admin.id,
+        email: admin.email,
+        name: admin.name,
+        role: admin.role,
+        assigned_hotel_id: admin.assigned_hotel_id,
+        permissions: admin.permissions,
+      },
     });
 
     // Ensure cookie is set on the response headers explicitly for Vercel

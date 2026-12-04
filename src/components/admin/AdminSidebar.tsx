@@ -60,6 +60,14 @@ export default function AdminSidebar({ adminName = 'Tim Event Grand Hotel' }: Ad
       badge: 'Live',
       badgeColor: 'bg-emerald-500/20 text-emerald-400 border-emerald-500/30',
     },
+    {
+      title: 'HIPRO Hub (Portal B)',
+      href: '/hipro',
+      icon: Building2,
+      active: pathname.startsWith('/hipro'),
+      badge: 'Hub',
+      badgeColor: 'bg-brass/20 text-brass border-brass/30',
+    },
   ];
 
   return (

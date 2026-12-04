@@ -2,8 +2,8 @@ import type { Metadata, Viewport } from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'Agenda 2027 · Grand Hotel De Djokja',
-  description: 'Budaya, kuliner, dan pertemuan komunitas di Grand Hotel De Djokja, Yogyakarta.',
+  title: 'Grand Hotel de Djokja · Djogja Living Culture',
+  description: 'BEYOND HOTEL. BEYOND STAY. EXPERIENCE DJOGJA. Destinasi gaya hidup & budaya kontemporer di Yogyakarta dengan kurasi kebugaran, seni, musik, dan warisan.',
 };
 
 export const viewport: Viewport = {
