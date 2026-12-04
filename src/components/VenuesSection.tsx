@@ -47,7 +47,7 @@ export default function VenuesSection({ venues }: VenuesSectionProps) {
             Ruang Acara
           </h2>
           <p className="text-warmGray text-base sm:text-lg mt-2 max-w-2xl font-light">
-            Setiap sudut Grand Hotel De Djokja dirancang untuk menghidupkan percakapan, cita rasa, dan perjumpaan.
+            Setiap sudut jaringan Hotel Indonesia Properti dirancang untuk menghidupkan percakapan, cita rasa, dan perjumpaan.
           </p>
         </div>
 

@@ -89,6 +89,8 @@ export async function PUT(req: NextRequest, { params }: Params) {
           admission_mode = ?,
           registration_url = ?,
           attendance_note = ?,
+          product_id = ?,
+          capacity = ?,
           version = version + 1,
           updated_at = ?
         WHERE id = ? AND version = ?
@@ -108,6 +110,8 @@ export async function PUT(req: NextRequest, { params }: Params) {
         eventData.admission_mode || existing.admission_mode,
         eventData.registration_url || null,
         eventData.attendance_note || null,
+        eventData.product_id !== undefined ? (eventData.product_id || null) : (existing.product_id || null),
+        eventData.capacity !== undefined ? Number(eventData.capacity) : Number(existing.capacity ?? 30),
         now,
         params.id,
         existing.version,

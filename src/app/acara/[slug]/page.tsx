@@ -51,6 +51,10 @@ export default async function EventDetailPage({ params }: PageProps) {
   const ended = isEventEnded(event.ends_at);
   const performers = event.performers || [];
   const gallery = event.gallery || [];
+  const capacity = Number(event.capacity ?? 30);
+  const booked = Number(event.booked_count ?? 0);
+  const remaining = Math.max(0, capacity - booked);
+  const isFull = remaining === 0;
 
   return (
     <div className="min-h-screen flex flex-col bg-ink text-ivory">
@@ -162,62 +166,47 @@ export default async function EventDetailPage({ params }: PageProps) {
                     </div>
                   </div>
 
-                  {/* Price */}
+                  {/* Price & Capacity */}
                   <div className="flex items-start space-x-3.5">
                     <Ticket className="w-5 h-5 text-brass mt-0.5 flex-shrink-0" />
                     <div>
                       <p className="text-xs text-warmGray uppercase tracking-wider font-semibold">
-                        Biaya Masuk
+                        Tarif &amp; Kuota Sesi
                       </p>
                       <p className="text-ivory font-medium text-base">
                         {formatPriceIDR(event.price_idr)}
+                      </p>
+                      <p className="text-xs text-warmGray mt-0.5">
+                        {isFull ? 'Sesi penuh' : `Tersedia ${remaining} dari ${capacity} kursi`}
                       </p>
                     </div>
                   </div>
                 </div>
 
-                {/* Admission Action Section */}
-                <div className="pt-4 border-t border-brass/20">
+                {/* Admission Action Section — Single Primary CTA */}
+                <div className="pt-4 border-t border-brass/20 space-y-3">
                   {ended ? (
                     <div className="w-full text-center py-3.5 px-4 rounded-xl bg-white/5 border border-white/10 text-warmGray text-sm font-medium">
                       Acara telah selesai
                     </div>
-                  ) : event.admission_mode === 'walk_in' ? (
-                    <div className="space-y-3">
-                      <div className="w-full inline-flex items-center justify-center space-x-2 py-3.5 px-4 rounded-xl bg-brass/15 border border-brass/40 text-brass text-sm font-semibold">
-                        <CheckCircle2 className="w-4 h-4" />
-                        <span>Datang langsung</span>
-                      </div>
-                      {event.attendance_note && (
-                        <p className="text-xs text-warmGray leading-relaxed bg-ink/50 p-3 rounded-lg border border-white/5">
-                          {event.attendance_note}
-                        </p>
-                      )}
-                    </div>
-                  ) : event.admission_mode === 'external' && event.registration_url ? (
-                    <div className="space-y-3">
-                      <a
-                        href={event.registration_url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="w-full inline-flex items-center justify-center space-x-2 py-3.5 px-4 rounded-xl bg-[#E86026] hover:bg-[#ff6e34] text-white font-semibold text-sm transition-all shadow-md min-h-[44px]"
-                      >
-                        <span>Daftar acara</span>
-                        <ExternalLink className="w-4 h-4" />
-                      </a>
-                      <p className="text-[11px] text-warmGray/70 text-center">
-                        Tautan ini akan membuka halaman pendaftaran resmi di luar situs ini.
-                      </p>
+                  ) : isFull ? (
+                    <div className="w-full text-center py-3.5 px-4 rounded-xl bg-rose-500/15 border border-rose-500/30 text-rose-300 text-sm font-semibold">
+                      Kapasitas sesi penuh
                     </div>
                   ) : (
-                    <div className="space-y-2">
-                      <div className="w-full text-center py-3.5 px-4 rounded-xl bg-white/5 border border-white/10 text-warmGray text-sm font-medium">
-                        Informasi pendaftaran menyusul
-                      </div>
-                      <p className="text-[11px] text-warmGray/70 text-center">
-                        Pendaftaran resmi belum dibuka untuk umum.
-                      </p>
-                    </div>
+                    <Link
+                      href={`/booking/${event.slug}`}
+                      className="w-full inline-flex items-center justify-center space-x-2 py-3.5 px-4 rounded-xl bg-brass hover:bg-brass-light text-ink font-bold text-sm transition-all shadow-md min-h-[44px]"
+                    >
+                      <Ticket className="w-4 h-4" />
+                      <span>Pesan pengalaman</span>
+                    </Link>
+                  )}
+
+                  {event.attendance_note && (
+                    <p className="text-xs text-warmGray leading-relaxed bg-ink/50 p-3 rounded-lg border border-white/5">
+                      {event.attendance_note}
+                    </p>
                   )}
                 </div>
               </div>
@@ -235,6 +224,61 @@ export default async function EventDetailPage({ params }: PageProps) {
                   {event.description}
                 </p>
               </div>
+
+              {/* Experience Product 80/10/10 Breakdown */}
+              {event.product && (
+                <div className="mt-10 p-6 rounded-2xl bg-[#181411] border border-brass/25 space-y-5">
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#2E251E] pb-4">
+                    <div>
+                      <span className="text-[11px] font-mono text-brass uppercase tracking-wider">
+                        {event.product.sku} · Pedoman 80/10/10
+                      </span>
+                      <h2 className="font-serif text-2xl font-semibold text-ivory mt-0.5">
+                        {event.product.name}
+                      </h2>
+                    </div>
+                    <span className="px-3 py-1 rounded-full text-xs font-semibold bg-brass/15 text-brass border border-brass/30">
+                      Inti: {event.product.core_pillar}
+                    </span>
+                  </div>
+
+                  {event.product.elements && event.product.elements.length > 0 && (
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                      {event.product.elements.map((el) => (
+                        <div
+                          key={el.id}
+                          className={`p-4 rounded-xl border ${
+                            el.role === 'core'
+                              ? 'bg-brass/10 border-brass/35'
+                              : 'bg-[#12100E] border-[#342C24]'
+                          }`}
+                        >
+                          <p className="text-[10px] uppercase tracking-wider font-bold text-brass">
+                            {el.role === 'core' ? 'Pilar Inti (80%)' : 'Pelengkap (10%)'}
+                          </p>
+                          <p className="font-serif text-base font-semibold text-ivory mt-1">
+                            {el.pillar}
+                          </p>
+                          <p className="text-xs text-warmGray mt-1.5 leading-relaxed">
+                            {el.description}
+                          </p>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs text-warmGray pt-2">
+                    <div>
+                      <p className="font-semibold text-ivory mb-1">Inklusi Pengalaman</p>
+                      <p className="leading-relaxed">{event.product.inclusions}</p>
+                    </div>
+                    <div>
+                      <p className="font-semibold text-ivory mb-1">Ketentuan &amp; Durasi ({event.product.duration_minutes} menit)</p>
+                      <p className="leading-relaxed">{event.product.terms}</p>
+                    </div>
+                  </div>
+                </div>
+              )}
 
               {/* Performer Section (Pengisi Acara) */}
               {performers.length > 0 && (

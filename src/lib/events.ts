@@ -1,5 +1,15 @@
 import { getDb, ensureDbReady } from './db';
-import { Event, Venue, Performer, EventGallery, ScheduleChange, EventFilter } from './types';
+import {
+  Event,
+  Venue,
+  Performer,
+  EventGallery,
+  ScheduleChange,
+  EventFilter,
+  ExperienceProduct,
+  ExperienceElement,
+  Story,
+} from './types';
 import { getMonthWIB, getYearWIB, getCurrentTimeWIB } from './date';
 
 function slugify(text: string): string {
@@ -80,10 +90,28 @@ export async function getPublicEvents(filter?: EventFilter): Promise<Event[]> {
     events = events.filter((e) => getMonthWIB(e.starts_at) === targetMonth);
   }
 
-  // Attach schedule change flags
+  // Filter by price
+  if (filter?.price === 'free') {
+    events = events.filter((e) => e.price_idr === 0);
+  } else if (filter?.price === 'paid') {
+    events = events.filter((e) => e.price_idr > 0);
+  }
+
+  const products = await getExperienceProducts();
+  const productMap = new Map(products.map((p) => [p.id, p]));
+
+  // Attach schedule change flags, booked count, and product
   for (const event of events) {
     const sc = await getLatestScheduleChange(event.id);
     event.has_schedule_changed = !!sc;
+    event.booked_count = await getBookedCountForEvent(event.id);
+    if (event.product_id) {
+      event.product = productMap.get(event.product_id) || null;
+    }
+  }
+
+  if (filter?.pillar && filter.pillar !== 'all') {
+    events = events.filter((e) => e.product?.core_pillar === filter.pillar);
   }
 
   return events;
@@ -153,6 +181,10 @@ export async function getEventBySlug(slug: string): Promise<Event | null> {
   event.gallery = await getGalleryByEventId(event.id);
   event.latest_schedule_change = await getLatestScheduleChange(event.id);
   event.has_schedule_changed = !!event.latest_schedule_change;
+  event.booked_count = await getBookedCountForEvent(event.id);
+  if (event.product_id) {
+    event.product = await getExperienceProductById(event.product_id);
+  }
 
   return event;
 }
@@ -479,5 +511,92 @@ function mapEventRow(row: any): Event {
     version: Number(row.version || 1),
     created_at: row.created_at,
     updated_at: row.updated_at,
+    product_id: row.product_id || null,
+    capacity: Number(row.capacity ?? 30),
+  };
+}
+
+export async function getBookedCountForEvent(eventId: string): Promise<number> {
+  const db = await ensureDbReady();
+  const now = new Date().toISOString();
+  // Expire stale holds first
+  await db.execute({
+    sql: `UPDATE bookings SET status = 'expired', updated_at = ? WHERE event_id = ? AND status = 'hold' AND hold_expires_at < ?`,
+    args: [now, eventId, now],
+  });
+  const res = await db.execute({
+    sql: `SELECT COALESCE(SUM(quantity), 0) as total FROM bookings WHERE event_id = ? AND status IN ('confirmed', 'hold')`,
+    args: [eventId],
+  });
+  return Number(res.rows[0]?.total ?? 0);
+}
+
+export async function getExperienceProducts(): Promise<ExperienceProduct[]> {
+  const db = await ensureDbReady();
+  const prodRes = await db.execute('SELECT * FROM experience_products ORDER BY sku ASC');
+  const elRes = await db.execute('SELECT * FROM experience_elements ORDER BY sort_order ASC');
+  const elements = elRes.rows.map((r: any) => ({
+    id: r.id,
+    product_id: r.product_id,
+    pillar: r.pillar,
+    role: r.role,
+    description: r.description,
+    sort_order: Number(r.sort_order || 0),
+  })) as ExperienceElement[];
+
+  return prodRes.rows.map((r: any) => ({
+    id: r.id,
+    sku: r.sku,
+    name: r.name,
+    core_pillar: r.core_pillar,
+    description: r.description,
+    duration_minutes: Number(r.duration_minutes || 90),
+    inclusions: r.inclusions,
+    terms: r.terms,
+    commercial_focus: r.commercial_focus,
+    elements: elements.filter((e) => e.product_id === r.id),
+  }));
+}
+
+export async function getExperienceProductById(id: string): Promise<ExperienceProduct | null> {
+  const products = await getExperienceProducts();
+  return products.find((p) => p.id === id) || null;
+}
+
+export async function getStories(): Promise<Story[]> {
+  const db = await ensureDbReady();
+  const res = await db.execute('SELECT * FROM stories ORDER BY published_at DESC');
+  return res.rows.map((r: any) => ({
+    id: r.id,
+    slug: r.slug,
+    title: r.title,
+    category: r.category,
+    excerpt: r.excerpt,
+    content: r.content,
+    cover_url: r.cover_url,
+    author_name: r.author_name,
+    media_attribution: r.media_attribution,
+    is_demo: Number(r.is_demo ?? 1),
+    published_at: r.published_at,
+  }));
+}
+
+export async function getStoryBySlug(slug: string): Promise<Story | null> {
+  const db = await ensureDbReady();
+  const res = await db.execute({ sql: 'SELECT * FROM stories WHERE slug = ? LIMIT 1', args: [slug] });
+  if (res.rows.length === 0) return null;
+  const r: any = res.rows[0];
+  return {
+    id: r.id,
+    slug: r.slug,
+    title: r.title,
+    category: r.category,
+    excerpt: r.excerpt,
+    content: r.content,
+    cover_url: r.cover_url,
+    author_name: r.author_name,
+    media_attribution: r.media_attribution,
+    is_demo: Number(r.is_demo ?? 1),
+    published_at: r.published_at,
   };
 }
