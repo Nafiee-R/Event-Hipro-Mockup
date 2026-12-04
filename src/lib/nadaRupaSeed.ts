@@ -18,28 +18,28 @@ export async function seedNadaRupaCeritaProgram(db: Client) {
       name: 'Courtyard GHdD',
       description:
         'Pelataran terbuka di jantung Grand Hotel de Djokja dengan lampu temaram, akustik intim, dan proyeksi arsip kota untuk malam Sound of Java (kapasitas 60 kursi lounge).',
-      photos: JSON.stringify(['/images/venues/beranda-1.svg', '/images/venues/beranda-2.svg']),
+      photos: JSON.stringify(['/images/events/keroncong.jpg', '/images/events/halaman.jpg']),
     },
     {
       id: 'heritage-lounge',
       name: 'Heritage Lounge / Ballroom Foyer',
       description:
         'Ruang cinema & supper club berarsitektur 1911 untuk pemutaran film dokumenter, bincang sutradara, dan sesi potret analog (kapasitas 50 kursi).',
-      photos: JSON.stringify(['/images/venues/ruang-jamuan-1.svg', '/images/venues/ruang-jamuan-2.svg']),
+      photos: JSON.stringify(['/images/events/pameran-seni.jpg', '/images/events/poetry.jpg']),
     },
     {
       id: 'ballroom',
       name: 'Grand Ballroom 1911',
       description:
         'Ballroom bersejarah untuk konser orkestra kuartalan Sunday Soiree (90 menit), pameran karya di foyer, dan gala dinner empat hidangan (kapasitas 180 tamu).',
-      photos: JSON.stringify(['/images/venues/pendopo-1.svg', '/images/venues/pendopo-2.svg']),
+      photos: JSON.stringify(['/images/events/seni-musik.jpg', '/images/events/tari-tradisional.jpg']),
     },
     {
       id: 'kraton-malioboro',
       name: 'Poros Kraton – Malioboro (Sumbu Filosofi)',
       description:
         'Rute perjalanan pagi warisan dunia UNESCO: Lobby GHdD → andong ke Kedhaton Kraton → Alun-Alun Utara → Titik Nol → Pasar Beringharjo → Brunch di GHdD.',
-      photos: JSON.stringify(['/images/venues/beranda-1.svg', '/images/venues/pendopo-1.svg']),
+      photos: JSON.stringify(['/images/events/pasar-tradisional.jpg', '/images/events/pasar-batik.jpg']),
     },
   ];
 
@@ -50,7 +50,8 @@ export async function seedNadaRupaCeritaProgram(db: Client) {
         VALUES (?, ?, ?, ?)
         ON CONFLICT(id) DO UPDATE SET
           name = excluded.name,
-          description = excluded.description
+          description = excluded.description,
+          photos = excluded.photos
       `,
       args: [v.id, v.name, v.description, v.photos],
     });
