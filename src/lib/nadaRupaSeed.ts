@@ -426,4 +426,34 @@ export async function seedNadaRupaCeritaProgram(db: Client) {
       ],
     });
   }
+
+  // 5. Ensure all core events, core venues, and stories also use the real JPG photos in any environment (including Vercel/Turso)
+  const coreEventCovers: [string, string][] = [
+    ['ev_keroncong_beranda', '/images/events/keroncong.jpg'],
+    ['ev_meja_rasa', '/images/events/fine-dining.jpg'],
+    ['ev_senses_djogja', '/images/events/wellness.jpg'],
+    ['ev_salon_1911', '/images/events/pentas-seni.jpg'],
+    ['ev_sudirman_journey', '/images/events/halaman.jpg'],
+    ['ev_batik_motif', '/images/events/membatik.jpg'],
+    ['ev_piano_senja', '/images/events/seni-musik.jpg'],
+    ['ev_draft_cetak_daun', '/images/events/membatik-2.jpg'],
+    ['ev_rempah_jawa', '/images/events/fine-dining-2.jpg'],
+    ['ev_kain_lurik', '/images/events/pasar-batik.jpg'],
+    ['ev_sketsa_beranda', '/images/events/kelas-melukis.jpg'],
+    ['ev_musik_tahun_baru', '/images/events/sinden.jpg'],
+  ];
+  for (const [id, url] of coreEventCovers) {
+    await db.execute({ sql: 'UPDATE events SET cover_url = ? WHERE id = ?', args: [url, id] });
+  }
+
+  const coreVenuePhotos: [string, string[]][] = [
+    ['beranda', ['/images/events/halaman.jpg', '/images/events/santai.jpg']],
+    ['ruang-jamuan', ['/images/events/fine-dining.jpg', '/images/events/fine-dining-2.jpg']],
+    ['pendopo', ['/images/events/pentas-seni.jpg', '/images/events/gamelan.jpg']],
+  ];
+  for (const [id, photos] of coreVenuePhotos) {
+    await db.execute({ sql: 'UPDATE venues SET photos = ? WHERE id = ?', args: [JSON.stringify(photos), id] });
+  }
+
+  await db.execute({ sql: 'UPDATE stories SET cover_url = ? WHERE id = ?', args: ['/images/events/healthy.jpg', 'st_2'] });
 }
