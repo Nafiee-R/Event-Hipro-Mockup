@@ -173,9 +173,9 @@ export async function seedNadaRupaCeritaProgram(db: Client) {
     '2027-10-12', '2027-10-26', '2027-11-09', '2027-11-23', '2027-12-14', '2027-12-28',
   ];
   const soundVariants = [
-    { label: 'Keroncong Muda', performer: 'Simphony Kerontjong Moeda (SKM)' },
-    { label: 'Keroncong Meets Jazz', performer: 'SKM × Komunitas Jazz Jogja (Jazz Mben Senen)' },
-    { label: 'Gamelan Kontemporer', performer: 'Komunitas Gayam16 × IVAA' },
+    { label: 'Keroncong Muda', performer: 'Simphony Kerontjong Moeda (SKM)', cover: '/images/events/keroncong.jpg' },
+    { label: 'Keroncong Meets Jazz', performer: 'SKM × Komunitas Jazz Jogja (Jazz Mben Senen)', cover: '/images/events/seni-musik.jpg' },
+    { label: 'Gamelan Kontemporer', performer: 'Komunitas Gayam16 × IVAA', cover: '/images/events/gamelan.jpg' },
   ];
 
   for (let idx = 0; idx < soundDates.length; idx++) {
@@ -191,8 +191,8 @@ export async function seedNadaRupaCeritaProgram(db: Client) {
           publication_status, featured_slot, cover_url, cover_alt, price_idr,
           admission_mode, attendance_note, is_demo, version, created_at, updated_at, product_id, capacity
         )
-        VALUES (?, ?, ?, 'Musik', ?, 'courtyard', ?, ?, 'published', ?, '/images/events/keroncong.svg', ?, 250000, 'walk_in', ?, 1, 1, ?, ?, 'prod_nrc_sound', 60)
-        ON CONFLICT(id) DO NOTHING
+        VALUES (?, ?, ?, 'Musik', ?, 'courtyard', ?, ?, 'published', ?, ?, ?, 250000, 'walk_in', ?, 1, 1, ?, ?, 'prod_nrc_sound', 60)
+        ON CONFLICT(id) DO UPDATE SET cover_url = excluded.cover_url
       `,
       args: [
         id,
@@ -202,6 +202,7 @@ export async function seedNadaRupaCeritaProgram(db: Client) {
         `${d}T19:00:00+07:00`,
         `${d}T21:30:00+07:00`,
         idx === 0 ? 1 : null,
+        variant.cover,
         'Malam keroncong muda dan jazz di Courtyard GHdD',
         'Pintu dibuka 18.30 WIB. Opsi Session Rp250.000 atau Session + Supper Rp650.000 (sebelum service & pajak).',
         now,
@@ -238,8 +239,8 @@ export async function seedNadaRupaCeritaProgram(db: Client) {
           publication_status, featured_slot, cover_url, cover_alt, price_idr,
           admission_mode, attendance_note, is_demo, version, created_at, updated_at, product_id, capacity
         )
-        VALUES (?, ?, ?, 'Budaya', ?, 'heritage-lounge', ?, ?, 'published', NULL, '/images/events/batik-motif.svg', ?, 150000, 'walk_in', ?, 1, 1, ?, ?, 'prod_nrc_archive', 50)
-        ON CONFLICT(id) DO NOTHING
+        VALUES (?, ?, ?, 'Budaya', ?, 'heritage-lounge', ?, ?, 'published', NULL, ?, ?, 150000, 'walk_in', ?, 1, 1, ?, ?, 'prod_nrc_archive', 50)
+        ON CONFLICT(id) DO UPDATE SET cover_url = excluded.cover_url
       `,
       args: [
         id,
@@ -248,6 +249,7 @@ export async function seedNadaRupaCeritaProgram(db: Client) {
         `Malam film dokumenter & arsip kota bersama ${curator}. Pemutaran 45 menit (bersubtitle Inggris), bincang sutradara, opsi Supper dua hidangan, dan add-on Potret 1911 analog hitam-putih.`,
         `${d}T19:00:00+07:00`,
         `${d}T21:30:00+07:00`,
+        idx % 2 === 0 ? '/images/events/pameran-seni.jpg' : '/images/events/poetry.jpg',
         'Pemutaran film arsip & supper club di Heritage Lounge GHdD',
         'Registrasi 18.30 WIB. Screening Rp150.000, Cinema & Supper Rp400.000, Add-on Potret 1911 Rp300.000.',
         now,
@@ -261,10 +263,10 @@ export async function seedNadaRupaCeritaProgram(db: Client) {
   }
 
   const artInMusicEditions = [
-    { date: '2027-06-20', title: 'Art in Music #01: Hari Musik Dunia', headliner: 'Yogyakarta Royal Orchestra (KHP Kridhamardawa)' },
-    { date: '2027-08-15', title: 'Art in Music #02: Menjelang HUT RI', headliner: 'Orkestra Keroncong Simphony Kerontjong Moeda' },
-    { date: '2027-10-03', title: 'Art in Music #03: Pekan HUT Kota Yogyakarta', headliner: 'Komunitas Jazz Jogja (Big Ensemble)' },
-    { date: '2027-12-12', title: 'Art in Music #04: Soirée Akhir Tahun', headliner: 'Kolaborasi YRO × SKM × Komunitas Jazz Jogja' },
+    { date: '2027-06-20', title: 'Art in Music #01: Hari Musik Dunia', headliner: 'Yogyakarta Royal Orchestra (KHP Kridhamardawa)', cover: '/images/events/pentas-seni.jpg' },
+    { date: '2027-08-15', title: 'Art in Music #02: Menjelang HUT RI', headliner: 'Orkestra Keroncong Simphony Kerontjong Moeda', cover: '/images/events/tari-tradisional.jpg' },
+    { date: '2027-10-03', title: 'Art in Music #03: Pekan HUT Kota Yogyakarta', headliner: 'Komunitas Jazz Jogja (Big Ensemble)', cover: '/images/events/sinden.jpg' },
+    { date: '2027-12-12', title: 'Art in Music #04: Soirée Akhir Tahun', headliner: 'Kolaborasi YRO × SKM × Komunitas Jazz Jogja', cover: '/images/events/seni-musik.jpg' },
   ];
 
   for (let idx = 0; idx < artInMusicEditions.length; idx++) {
@@ -279,8 +281,8 @@ export async function seedNadaRupaCeritaProgram(db: Client) {
           publication_status, featured_slot, cover_url, cover_alt, price_idr,
           admission_mode, attendance_note, is_demo, version, created_at, updated_at, product_id, capacity
         )
-        VALUES (?, ?, ?, 'Musik', ?, 'ballroom', ?, ?, 'published', NULL, '/images/events/keroncong.svg', ?, 500000, 'walk_in', ?, 1, 1, ?, ?, 'prod_nrc_music', 180)
-        ON CONFLICT(id) DO NOTHING
+        VALUES (?, ?, ?, 'Musik', ?, 'ballroom', ?, ?, 'published', NULL, ?, ?, 500000, 'walk_in', ?, 1, 1, ?, ?, 'prod_nrc_music', 180)
+        ON CONFLICT(id) DO UPDATE SET cover_url = excluded.cover_url
       `,
       args: [
         id,
@@ -289,6 +291,7 @@ export async function seedNadaRupaCeritaProgram(db: Client) {
         `Sunday Soirée di Grand Ballroom 1911 bersama ${ed.headliner}, dilengkapi pameran karya Ruang MES 56 & IVAA di foyer, Gala Dinner empat hidangan, program book dua bahasa bernomor, dan temu musisi.`,
         `${ed.date}T17:30:00+07:00`,
         `${ed.date}T21:30:00+07:00`,
+        ed.cover,
         'Konser Sunday Soiree di Grand Ballroom GHdD',
         'Foyer dibuka 17.30 WIB, Gala 18.30, Konser 19.30. Concert Rp500.000, Concert + Gala Rp1.250.000.',
         now,
@@ -320,8 +323,8 @@ export async function seedNadaRupaCeritaProgram(db: Client) {
           publication_status, featured_slot, cover_url, cover_alt, price_idr,
           admission_mode, attendance_note, is_demo, version, created_at, updated_at, product_id, capacity
         )
-        VALUES (?, ?, ?, 'Budaya', ?, 'kraton-malioboro', ?, ?, 'published', NULL, '/images/events/meja-rasa.svg', ?, 450000, 'walk_in', ?, 1, 1, ?, ?, 'prod_nrc_malioboro', 20)
-        ON CONFLICT(id) DO NOTHING
+        VALUES (?, ?, ?, 'Budaya', ?, 'kraton-malioboro', ?, ?, 'published', NULL, ?, ?, 450000, 'walk_in', ?, 1, 1, ?, ?, 'prod_nrc_malioboro', 20)
+        ON CONFLICT(id) DO UPDATE SET cover_url = excluded.cover_url
       `,
       args: [
         id,
@@ -330,6 +333,7 @@ export async function seedNadaRupaCeritaProgram(db: Client) {
         `Perjalanan pagi menyusuri Sumbu Filosofi UNESCO bersama Jogja Walking Tour & kusir andong Malioboro (narasi divalidasi Jogja Heritage Society). Termasuk andong dari GHdD ke Kraton, tiket Kedhaton, jamu & jajan Beringharjo, Kartu Pos 1911, dan Brunch di GHdD.`,
         `${d}T07:30:00+07:00`,
         `${d}T12:30:00+07:00`,
+        idx % 2 === 0 ? '/images/events/pasar-tradisional.jpg' : '/images/events/halaman.jpg',
         'Perjalanan pagi Sumbu Filosofi Kraton ke Malioboro',
         'Kumpul di lobby GHdD pukul 07.30 WIB. Journey + Brunch Rp450.000 atau Private Journey (maks 4 org) Rp2.400.000.',
         now,
