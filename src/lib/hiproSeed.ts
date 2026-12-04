@@ -1,4 +1,5 @@
 import { Client } from '@libsql/client';
+import { seedNadaRupaCeritaProgram } from './nadaRupaSeed';
 
 /**
  * Seeds additive Portal A (GHdD Experience) & Portal B (HIPRO Transformation Hub)
@@ -970,4 +971,7 @@ export async function seedHiproAndExperienceData(db: Client) {
     `,
     args: [],
   });
+
+  // Seed 4 community-led Nada, Rupa & Cerita series (48 editions in 2027) + business cases
+  await seedNadaRupaCeritaProgram(db);
 }
